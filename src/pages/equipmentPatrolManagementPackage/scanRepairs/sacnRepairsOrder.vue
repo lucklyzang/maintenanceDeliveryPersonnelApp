@@ -295,8 +295,9 @@
 <script>
 import { mapGetters, mapMutations } from "vuex";
 import {mixinsDeviceReturn} from '@/mixins/deviceReturnFunction'
-import {getAliyunSign} from '@/api/equipmentPatrol/login.js'
-import {getdevicesById} from '@/api/equipmentPatrol/escortManagement.js'
+import { getAliyunSign } from '@/api/equipmentPatrol/login.js'
+import { getdevicesById } from '@/api/equipmentPatrol/escortManagement.js'
+import { eventregister } from '@/api/securityPatrol/escortManagement.js'
 import { compress, base64ImgtoFile } from '@/common/js/utils'
 import axios from 'axios'
 import _ from 'lodash'
@@ -414,18 +415,14 @@ export default {
 
       overlayShow: false,
       statusBackgroundPng: require("@/common/images/home/status-background.png"),
-      deviceMessage: {
-        name: '',
-        depName: '',
-        adress: ''
-      }
+      deviceMessage: {}
     }
   },
 
   mounted() {
-    this.getdevicesByIdEvent({id:98});
+    this.getdevicesByIdEvent(62);
     if (this.scanRepairsMessage['deviceId']) {
-      this.getdevicesByIdEvent({id: this.scanRepairsMessage['deviceId']});
+      this.getdevicesByIdEvent(this.scanRepairsMessage['deviceId']);
     } else {
       this.$dialog.alert({
         message: '未扫描出设备id',
@@ -458,6 +455,16 @@ export default {
   },
 
   watch: {
+    problemOverview: {
+      handler(newVal) {
+        this.$nextTick(() => {
+          // 如果新值包含空格，则重新赋值为去除空格后的字符串
+          if (/\s/g.test(newVal)) {
+            this.problemOverview = newVal.replace(/\s/g, '')
+          }
+        })
+      }
+    }
   },
 
   computed: {
@@ -565,10 +572,10 @@ export default {
     },
 
     // 根据设备id查询设备信息
-    getdevicesByIdEvent (data) {
+    getdevicesByIdEvent (id) {
       this.loadingShow = true;
       this.loadingText = '加载中···';
-      getdevicesById(data).then((res) => {
+      getdevicesById(id).then((res) => {
         this.loadingShow = false;
         this.loadingText = '';
         if ( res && res.data.code == 200) {
@@ -576,7 +583,7 @@ export default {
             this.deviceMessage = res.data.data;
           } else {
             this.$dialog.alert({
-              message: '设备信息为空',
+              message: res.data.msg,
               closeOnPopstate: true
             }).then(() => {})
           }
@@ -1007,10 +1014,10 @@ export default {
         registerType: 1, //1-巡查,2-其他
         checkResultId: '',
         findTime: this.getNowFormatDate(new Date()),
-        structureId: this.deviceMessage[' structId '] ? this.deviceMessage[' structId '] : '',
+        structureId: this.deviceMessage['structId'] ? this.deviceMessage['structId'] : '',
         structureName: this.deviceMessage['structName'] ? this.deviceMessage['structName'] : '',
         depId: this.deviceMessage['depId'] ? this.deviceMessage['depId'] : '',
-        depName: this.deviceMessage['name'],
+        depName: this.deviceMessage['depName'],
         roomId: '',
         roomName: '',
         address: this.deviceMessage['address'],

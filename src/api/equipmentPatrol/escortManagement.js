@@ -140,11 +140,10 @@ export function getdevicesList(data) {
 
 
 // 查询设备信息(根据设备id)
-export function getdevicesById(data) {
+export function getdevicesById(id) {
     return request({
-        url: 'patrol/device/getById',
-        method: 'get',
-        params: data
+        url: `patrol/device/app/getById/${id}`,
+        method: 'get'
     })
 }
 

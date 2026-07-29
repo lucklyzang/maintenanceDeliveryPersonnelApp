@@ -75,7 +75,7 @@
                     </div>
                     <div class="create-delivery-date-left">
                       <span>所属空间:</span>
-                      <span>{{ item.spaceName }}</span>
+                      <span>{{ item.spaceName ? item.spaceName : '无' }}</span>
                     </div>
                   </div>
                   <div class="create-delivery-date">

@@ -29,9 +29,9 @@ service.interceptors.request.use(
         if (config['url'] == 'nblink/auth/login') {
             config.headers['Content-Type'] = 'application/x-www-form-urlencoded'
         };
-        if (config['url'] == 'patrol/device/getById') {
-            config.headers['tenantId'] = 98
-        };
+        // if (config['url'] == 'patrol/device/getById') {
+        //     config.headers['tenantId'] = 98
+        // };
         // 请求头添加token
         if (store.getters.token) {
             config.headers['Authorization'] = store.getters.token

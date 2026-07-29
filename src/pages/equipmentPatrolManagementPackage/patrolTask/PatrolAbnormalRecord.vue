@@ -485,7 +485,17 @@ export default {
     next() 
   },
 
-  watch: {
+ watch: {
+    problemOverview: {
+      handler(newVal) {
+        this.$nextTick(() => {
+          // 如果新值包含空格，则重新赋值为去除空格后的字符串
+          if (/\s/g.test(newVal)) {
+            this.problemOverview = newVal.replace(/\s/g, '')
+          }
+        })
+      }
+    }
   },
 
   computed: {
@@ -1120,7 +1130,7 @@ export default {
                 checkResultId: this.patrolTaskAbnormalCheckItemEventList.resultId,
                 depId: this.patrolTaskDeviceChecklist.depId,
                 depName: this.patrolTaskDeviceChecklist.depName,
-                spaceName: this.patrolTaskDeviceChecklist.space ? this.patrolTaskDeviceChecklist.space : '无',
+                spaceName: this.patrolTaskDeviceChecklist.space ? this.patrolTaskDeviceChecklist.space : '',
                 findTime: this.getNowFormatDate(this.currentFindTime),
                 description: this.problemOverview,
                 remark: this.taskDescribe,
@@ -1159,7 +1169,7 @@ export default {
               checkResultId: this.patrolTaskAbnormalCheckItemEventList.resultId,
               depId: this.patrolTaskDeviceChecklist.depId,
               depName: this.patrolTaskDeviceChecklist.depName,
-              spaceName: this.patrolTaskDeviceChecklist.space ? this.patrolTaskDeviceChecklist.space : '无',
+              spaceName: this.patrolTaskDeviceChecklist.space ? this.patrolTaskDeviceChecklist.space : '',
               findTime: this.getNowFormatDate(this.currentFindTime),
               description: this.problemOverview,
               remark: this.taskDescribe,

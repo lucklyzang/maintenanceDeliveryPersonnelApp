@@ -14,7 +14,7 @@
         </div>
         <div class="content-box">
             <div class="order-list-box" ref="scrollBacklogTask">
-				<div class="order-list" v-for="(item,index) in repairsList" :key="index">
+				<div class="order-list" v-for="(item,index) in fullRepairsList" :key="index">
 					<div class="order-list-top">
 						<div class="order-type">
 							<span>工单号</span>
@@ -34,7 +34,7 @@
 						<div class="create-delivery-date">
 							<div class="create-delivery-date-left">
 								<span>任务类型:</span>
-								<span>维修</span>
+								<span>设备类</span>
 							</div>
 							<div class="create-delivery-date-left">
 								<span>设备名称:</span>
@@ -63,7 +63,7 @@
 						</div>
 						<div class="remark-box">
 							<span>问题描述:</span>
-							<span>很多纱卡纱卡里的哈伦裤等哈看了等哈看的</span>
+							<span>{{ item.description }}</span>
 						</div>
 					</div>
 					<div class="order-list-bottom">
@@ -126,7 +126,7 @@
                         <div class="cancel-left" @click.stop="cancelReasonModalCancelEvent">
                             <span>取消</span>
                         </div>
-                        <div class="submit-right" @click.stop="cancelReasonModalSubmitEvent(item,index)">
+                        <div class="submit-right" @click.stop="cancelReasonModalSubmitEvent()">
                             <span>提交</span>
                         </div>
                     </div>
@@ -169,7 +169,7 @@ export default {
       remarkValue: '',
       eventTime: 0,
       scrollTop: 0,
-      totalCount: '',
+      totalCount: 0,
       currentPage: 1,
       pageSize: 10,
       continueQuest: true,
@@ -215,7 +215,18 @@ export default {
   },
 
 
-  watch: {},
+   watch: {
+    remarkValue: {
+      handler(newVal) {
+        this.$nextTick(() => {
+          // 如果新值包含空格，则重新赋值为去除空格后的字符串
+          if (/\s/g.test(newVal)) {
+            this.remarkValue = newVal.replace(/\s/g, '')
+          }
+        })
+      }
+    }
+  },
 
   computed: {
     ...mapGetters(["userInfo","chooseHospitalArea"]),
@@ -316,14 +327,14 @@ export default {
             return;
         };
         // 检查是否还有更多页可以加载
-        const totalPage = Math.ceil(this.totalCount / this.pageSize);
-        if (this.currentPageNum >= totalPage) {
+        const totalPage = Math.ceil(this.totalCount/this.pageSize);
+        if (this.currentPage >= totalPage) {
             // 已经是最后一页
             this.isShowNoMoreData = true;
         } else {
             // 还有更多页，加载下一页
             this.isShowNoMoreData = false;
-            this.currentPageNum++;
+            this.currentPage++;
             this.queryEventList({
                 proId: this.proId, system: 6, 
                 workerId: this.workerId,page: this.currentPage, limit: this.pageSize, name: this.userName,
@@ -435,7 +446,7 @@ export default {
             } else {
                 this.bottomLoadingShow = false;
                 let totalPage = Math.ceil(this.totalCount/this.pageSize);
-                if (this.currentPageNum >= totalPage) {
+                if (this.currentPage >= totalPage) {
                     this.isShowNoMoreData = true;
                 } else {
                     this.isShowNoMoreData = false;
@@ -615,7 +626,7 @@ export default {
     },
     
     // 取消弹框提交事件
-    cancelReasonModalSubmitEvent (item) {
+    cancelReasonModalSubmitEvent () {
         if (this.currentCancelReason === '请选择') {
              this.$toast({
                 type: 'fail',
@@ -623,7 +634,6 @@ export default {
             });
             return
         };
-        this.currentOrderId = item.id;
         this.cancelReasonShow = false;
         this.eventRegisterCancelEvent({
             id: this.currentOrderId,
@@ -856,13 +866,13 @@ export default {
         left: 0;
         width: 100%;
         height: 100%;
-        padding: 0px 6px 10px 6px;
+        padding: 0px 6px 0 6px;
          .order-list-box {
             flex: 1;
             overflow-y: auto;
             min-height: 0;
             -webkit-overflow-scrolling: touch;
-            padding-bottom: 10px;
+            padding-bottom: 50px;
             padding-left: 1px;
             padding-right: 1px;
             box-sizing: border-box;
@@ -876,6 +886,9 @@ export default {
                 margin-bottom: 10px;
                 &:nth-child(1) {
                     margin-top: 10px;
+                };
+                &:last-child {
+                    margin-bottom: 0 !important;
                 };
                 .order-list-top {
                     display: flex;

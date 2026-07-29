@@ -129,7 +129,18 @@ export default {
     this.judgeIsAllCheck()
   },
 
-  watch: {},
+  watch: {
+    remarkContent: {
+      handler(newVal) {
+        this.$nextTick(() => {
+          // 如果新值包含空格，则重新赋值为去除空格后的字符串
+          if (/\s/g.test(newVal)) {
+            this.remarkContent = newVal.replace(/\s/g, '')
+          }
+        })
+      }
+    }
+  },
 
   computed: {
     ...mapGetters(["userInfo","chooseHospitalArea","patrolTaskDeviceChecklist","patrolTaskListMessage","devicePatrolDetailsSelectMessage","patrolTaskAbnormalRecordList","patrolTaskAbnormalCheckItemEventList"]),
