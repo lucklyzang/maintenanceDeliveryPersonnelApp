@@ -198,16 +198,26 @@
             // 摄像头扫码后的回调
             scanQRcodeCallback(code) {
                 if (code) {
-                    let codeData = code;
-                    try {
-                        this.changeScanRepairsMessage({deviceId: codeData});
-                        this.$router.push({path: '/equipmentPatrolSacnRepairsOrder'})
-                    } catch (err) {
-                        this.$toast({
-                            message: `${err}`,
-                            type: 'fail'
-                        })
-                    }  
+                    let deviceId;
+                    let codeData = code.split('|');
+                    if (codeData.length > 0) {
+                        deviceId = codeData[0];
+                        try {
+                            this.changeScanRepairsMessage({deviceId});
+                            this.$router.push({path: '/equipmentPatrolSacnRepairsOrder'})
+                        } catch (err) {
+                            this.$toast({
+                                message: `${err}`,
+                                type: 'fail'
+                            })
+                        }  
+                    } else {
+                        this.$dialog.alert({
+                            message: '未扫描到有效信息,请重新扫描'
+                        }).then(() => {
+                            this.scanQRCode()
+                        }) 
+                    }
                 } else {
                     this.$dialog.alert({
                         message: '当前没有扫描到任何信息,请重新扫描'
