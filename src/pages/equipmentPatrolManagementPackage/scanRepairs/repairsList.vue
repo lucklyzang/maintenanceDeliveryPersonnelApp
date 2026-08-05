@@ -18,7 +18,7 @@
 					<div class="order-list-top">
 						<div class="order-type">
 							<span>工单号</span>
-							<span>343434</span>
+							<span>{{ item.number }}</span>
 						</div>
 						<div class="order-status"
 						:class="{
@@ -38,7 +38,7 @@
 							</div>
 							<div class="create-delivery-date-left">
 								<span>设备名称:</span>
-								<span>就看到啦</span>
+								<span>{{ item.extendData['deviceName'] }}</span>
 							</div>
 						</div>
 						<div class="create-delivery-date delivery-address">
@@ -48,17 +48,17 @@
 							</div>
 							<div class="create-delivery-date-left">
 								<span>所属空间:</span>
-								<span>更衣室</span>
+								<span>{{ item.roomName ? item.roomName : '无' }}</span>
 							</div>
 						</div>
                         	<div class="create-delivery-date">
 							<div class="create-delivery-date-left">
 								<span>严重程度:</span>
-								<span>中等</span>
+								<span>{{ item.registerSeverity == 0 ? '普通' : '严重' }}</span>
 							</div>
 							<div class="create-delivery-date-left">
 								<span>设备状态:</span>
-								<span>维修</span>
+								<span>{{ equipmentStatusTransition(item.registerState) }}</span>
 							</div>
 						</div>
 						<div class="remark-box">
@@ -306,6 +306,24 @@ export default {
               break
         }
       }
+    },
+    
+    // 设备状态转换
+      equipmentStatusTransition (num) {
+        switch(num) {
+          case 0 :
+              return '正常'
+              break;
+          case 1 :
+              return '停机待修'
+              break;
+          case 2 :
+              return '停用'
+              break;
+          case 3 :
+              return '报废'
+              break
+        }
     },
 
      /**

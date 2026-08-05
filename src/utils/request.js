@@ -21,7 +21,6 @@ const service = axios.create({
 // request interceptor
 service.interceptors.request.use(
     config => {
-        console.log('地址',config['url']);
         if (config.method === 'get') {
             config.data = {unused: 0}
         };
