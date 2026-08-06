@@ -24,7 +24,7 @@
 				</div>
 				<div class="service-management-content">
 					<div class="service-list" v-for="(item,index) in hasAuthserviceManagementSystemsList" :key="index" @click="serviceManagementEvent(item,index)">
-						<div class="list-top">
+						<div class="list-top" :class="{'transListTopStyle': item.value == 'trans','projectListTopStyle': item.value == 'project','cleanListTopStyle': item.value == 'clean'}">
 							<img :src="item.url" />
 						</div>
 						<div class="list-bottom">{{ item.text }}</div>
@@ -37,7 +37,7 @@
 				</div>
 				<div class="service-management-content">
 					<div class="service-list" v-for="(item,index) in hasAuthSafeManagementSystemsList" :key="index" @click="safeManagementEvent(item,index)">
-						<div class="list-top">
+						<div class="list-top" :class="{'safetyListTopStyle': item.value == 'safety','deviceListTopStyle': item.value == 'device'}">
 							<img :src="item.url" />
 						</div>
 						<div class="list-bottom">{{ item.text }}</div>
@@ -384,18 +384,15 @@
 							margin-top: 14px;
 							font-size: 12px;
 							color: #101010;
-						}
-					};
-					>div {
-						&:nth-child(2) {
-							.list-top {
-								background: #FC8F66 !important;
-							} 
 						};
-						&:nth-child(3) {
-							.list-top {
-								background: #4CC9E4 !important;
-							} 
+						.transListTopStyle {
+							background: #3370FF !important;
+						};
+						.projectListTopStyle {
+							background: #FC8F66 !important;
+						};
+						.cleanListTopStyle {
+							background: #4CC9E4 !important;
 						}
 					}
 				}
@@ -404,12 +401,11 @@
 				margin-top: 10px;
 				max-height: 25vh;
 				overflow: auto;
-				>div {
-					&:nth-child(2) {
-							.list-top {
-								background: #4CC9E4 !important;
-							} 
-						};
+				.safetyListTopStyle {
+					background: #4CC9E4 !important;
+				};
+				.deviceListTopStyle {
+					background: #FC8F66 !important;
 				}
 			};
 			.cost-management {

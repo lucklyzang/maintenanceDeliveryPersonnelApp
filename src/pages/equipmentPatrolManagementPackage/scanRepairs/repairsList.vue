@@ -20,14 +20,8 @@
 							<span>工单号</span>
 							<span>{{ item.number }}</span>
 						</div>
-						<div class="order-status"
-						:class="{
-							'staySureStyle ' : item.status == 20, 
-							'stayDeliveryStyle' : item.status == 30,
-                            'hasDeliveryStyle' : item.status == 40
-							}"
-						>
-							<span>{{ taskStatusTransition(item.state,item.eventType) }}</span>
+						<div class="order-status">
+							<span>{{ item.extendData.hasOwnProperty('project') && item.extendData['project'].hasOwnProperty('state') ? stateTransfer(item.extendData['project']['state']) : '未分配' }}</span>
 						</div>
 					</div>
 					<div class="order-list-center">
@@ -262,51 +256,37 @@ export default {
     },
 
     // 任务状态转换
-    taskStatusTransition (num,eventType) {
-      if (eventType == 1) {
-        switch(num) {
-          case -1 :
-              return '已暂存'
-              break;
+     stateTransfer (index) {
+        switch(index) {
           case 0 :
-              return '已报修'
-              break;
-          case 3 :
-              return '已完成'
-              break;
-          case 6 :
-              return '已取消'
-              break
-        }
-      } else if (eventType == 2) {
-        switch(num) {
-          case -1 :
-              return '已暂存'
-              break;
-          case 0 :
-              return '已登记'
-              break;
+            return '未分配'
+            break;
           case 1 :
-              return '已交接'
-              break;
+            return '待确认'
+            break;
           case 2 :
-            return '已联系'
+            return '待完成'
             break;
           case 3 :
-              return '已领取'
-              break
+            return '进行中'
+            break;
+          case 4 :
+            return '待签字'
+            break;
+          case 5 :
+            return '已完成'
+            break;
+          case 6 :
+            return '已取消'
+            break;
+          case 7 :
+            return '已延迟'
+            break;
+           case 8 :
+            return '待复核'
+            break;
         }
-      } else if (eventType == 3) {
-        switch(num) {
-          case -1 :
-              return '已暂存'
-              break;
-          case 0 :
-              return '已登记'
-              break
-        }
-      }
-    },
+      },
     
     // 设备状态转换
       equipmentStatusTransition (num) {
@@ -520,8 +500,7 @@ export default {
 
     // 扫码图标点击事件
     scanCodeEvent () {
-        // this.scanQRCode();
-        this.$router.push({path: '/equipmentPatrolSacnRepairsOrder'})
+        this.scanQRCode()
     },
 
     // 扫描二维码方法
@@ -570,37 +549,6 @@ export default {
 
     // 摄像头取消扫码后的回调
     scanQRcodeCallbackCanceled () {
-    },
-
-
-     //任务状态转换
-    stateTransfer (num) {
-        switch(num) {
-            case 10:
-                return '待审核'
-                break;
-            case 20:
-                    return '待确认'
-                    break;
-            case 21:
-                    return '未通过'
-                    break;
-            case 30:
-                    return '待送货'
-                    break;
-            case 31:
-                    return '已拒绝'
-                    break;
-            case 40:
-                    return '送货中'
-                    break;
-            case 41:
-                    return '售后中'
-                    break;
-            case 50:
-                    return '已完成'
-                    break;
-        } 
     },
 
     // 格式化时间
@@ -946,13 +894,19 @@ export default {
                         color: #101010;
                         >span {
                             font-size: 14px;
+                        };
+                        .statusWaitSure {
+                            color: red
+                        };
+                        .statusWaitFinish {
+                            color: @color-theme
+                        };
+                        .statusWaitSignature {
+                            color: #06e606
+                        };
+                        .statusWaitCheck {
+                            color: orange
                         }
-                    };
-                    .spanNoStartStyle {
-                        color: #174E97;
-                    };
-                    .spanCompletedStyle {
-                        color: #101010;
                     }
                 };
                 .order-list-center {

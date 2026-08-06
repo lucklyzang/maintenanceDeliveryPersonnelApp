@@ -420,12 +420,11 @@ export default {
   },
 
   mounted() {
-    this.getdevicesByIdEvent(62);
     if (this.scanRepairsMessage['deviceId']) {
       this.getdevicesByIdEvent(this.scanRepairsMessage['deviceId']);
     } else {
       this.$dialog.alert({
-        message: '未扫描出设备id',
+        message: '未扫描出设备信息',
         closeOnPopstate: true
       }).then(() => {})
     };
@@ -1019,8 +1018,8 @@ export default {
         depId: this.deviceMessage['depId'] ? this.deviceMessage['depId'] : '',
         depName: this.deviceMessage['depName'],
         roomId: '',
-        roomName: '',
-        address: this.deviceMessage['address'],
+        roomName: this.deviceMessage['address'],
+        address: '',
         registerSeverity: this.currentSeverityLevelValue,
         registerState: this.currentEquipmentStatusValue,
         description: this.problemOverview,

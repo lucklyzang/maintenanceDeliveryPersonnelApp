@@ -190,8 +190,7 @@
                 } else if (item.name == '报修列表') {
                     this.$router.push({path: '/equipmentPatrolScanRepairsRepairsList'}) 
                 } else if (item.name == '扫码报修') {
-                    // this.scanQRCode()
-                    this.$router.push({path: '/equipmentPatrolSacnRepairsOrder'})
+                    this.scanQRCode()
                 }
             },
 
