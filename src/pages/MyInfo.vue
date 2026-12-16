@@ -102,9 +102,6 @@
 			proId() {
 				return this.chooseHospitalArea['value']
 			},
-			depId() {
-				return this.userInfo['worker']['departments'].length == 0 ? '' : this.userInfo['worker']['departments'][0]['id']
-			},
 			depName() {
 				return this.userInfo['worker']['departments'].length == 0 ? '' : this.userInfo['worker']['departments'][0]['name']
 			},

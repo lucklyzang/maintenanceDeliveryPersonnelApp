@@ -250,7 +250,7 @@
             // };
             this.juddgeCurrentDepartment({
               id: this.taskId,  //任务ID
-              depNo: this.departmentNo, //科室编号
+              depNo: `${this.departmentNo}`, //科室编号
               depId: this.departmentId,  //科室ID
               workerId: this.workerId // 用户id
             })

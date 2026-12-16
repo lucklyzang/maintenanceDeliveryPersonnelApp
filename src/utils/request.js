@@ -14,7 +14,8 @@ Vue.use(Dialog);
 const service = axios.create({
     baseURL: `${store.getters.baseURL}`, //接口基础地址
     retry: 2, // 网络请求异常后，重试次数
-    retryDelay: 1000, // 每次重试间隔时间
+    retryDelay: 1000, // 每次重试间隔时间,
+    testUe: 1,
     shouldRetry: (err) => true // 重试条件
 });
 
@@ -116,7 +117,7 @@ service.interceptors.response.use(
                 }
             }
         };		
-      // 处理响应错误
+        // 处理响应错误
         var config = error.config;
         // 判断是否配置了重试
         if(!config || !config.retry) {
