@@ -163,7 +163,7 @@
 							resolve(res.data.data);
 							setStore('departmentInfo', res.data.data);
 						} else {
-							reject(res.data.msg);
+							reject(`${res.data.msg}`);
 							this.$dialog.alert({
 								message: `${res.data.msg}`,
 								closeOnPopstate: true
@@ -171,7 +171,7 @@
 						}
 					})
 					.catch((err) => {
-						reject(err);
+						reject(`${err}`);
 						this.showLoadingHint = false;
 						this.infoText = '';
 						this.$dialog.alert({
@@ -194,7 +194,7 @@
 							resolve(res.data.data);
 							setStore('departmentInfoNo', res.data.data);
 						} else {
-							reject(res.data.msg);
+							reject(`${res.data.msg}`);
 							this.$dialog.alert({
 								message: `${res.data.msg}`,
 								closeOnPopstate: true
@@ -202,7 +202,7 @@
 						}
 					})
 					.catch((err) => {
-						reject(err);
+						reject(`${err}`);
 						this.showLoadingHint = false;
 						this.infoText = '';
 						this.$dialog.alert({
@@ -225,7 +225,7 @@
 						resolve()
 					})
 					.catch((err) => {
-						reject(err);
+						reject(`${err}`);
 						this.showLoadingHint = false;
 						this.infoText = '';
 						this.$dialog.alert({
@@ -292,7 +292,7 @@
 								setStore('isNewCircle',{isNewCircle: false})
 							}
 						} else {
-							reject(res.data.msg);
+							reject(`${res.data.msg}`);
 							this.$dialog.alert({
 								message: `${res.data.msg}`,
 								closeOnPopstate: true
@@ -300,7 +300,7 @@
 						}
 					})
 					.catch((err) => {
-						reject(err);
+						reject(`${err}`);
 						this.showLoadingHint = false;
 						this.infoText = '';
 						this.$dialog.alert({
@@ -370,18 +370,18 @@
 									this.loginHandle()
 								}
 							} else {
-								reject(res.data.msg);
+								reject(`${res.data.msg}`);
 								this.modalShow = true;
 								this.modalContent = `${res.data.msg}`
 							}
 						}
 					})
 					.catch((err) => {
-						reject(err);
+						reject(`${err}`);
 						this.showLoadingHint = false;
 						this.infoText = '';
 						this.modalShow = true;
-						this.modalContent = err;
+						this.modalContent = `${err}`;
 					})
 				})	
 			},
@@ -392,6 +392,7 @@
 				this.infoText = '查询中···';
 			  	getTemplateType(data).then((res) => {
 					this.showLoadingHint = false;
+					this.infoText = '';
 					if (res && res.data.code == 200) {
 						// 保存模板类型
 						if (res.data.data) {
@@ -406,8 +407,9 @@
 			  })
 			  .catch((err) => {
 					this.showLoadingHint = false;
+					this.infoText = '';
 					this.modalShow = true;
-					this.modalContent = err;
+					this.modalContent = `${err}`;
 			  })
 			},
 
@@ -422,7 +424,7 @@
 						if (res && res.data.code == 200) {
 							resolve(res.data.data)
 						} else {
-							reject(res.data.msg);
+							reject(`${res.data.msg}`);
 							this.$dialog.alert({
 								message: `${res.data.msg}`,
 								closeOnPopstate: true
@@ -430,7 +432,7 @@
 						}
 					})
 					.catch((err) => {
-						reject(err);
+						reject(`${err}`);
 						this.showLoadingHint = false;
 						this.infoText = '';
 						this.$dialog.alert({
@@ -463,7 +465,7 @@
 						resolve()
 					})
 					.catch((err) => {
-						reject(err);
+						reject(`${err}`);
 						this.showLoadingHint = false;
 						this.infoText = '';
 						this.$dialog.alert({
